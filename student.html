@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - LMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-success mb-4">
+        <div class="container">
+            <span class="navbar-brand h1">Student Dashboard</span>
+            <button class="btn btn-outline-light btn-sm" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card p-3 text-center shadow-sm">
+                    <img id="profileImgDisplay" src="assets/profile-images/default.jpg" class="rounded-circle mx-auto mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                    <h4 id="studentName">Name</h4>
+                    <p class="text-muted" id="studentIDDisplay">ID: ---</p>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <ul class="nav nav-tabs card-header-tabs">
+                            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#testTab">My Test</button></li>
+                            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#attnTab">Attendance</button></li>
+                        </ul>
+                    </div>
+                    <div class="card-body tab-content">
+                        <div class="tab-pane fade show active" id="testTab">
+                            <div id="testStatus">Checking for tests...</div>
+                            <div id="quizArea" class="d-none">
+                                <h5 class="mb-3">15 Question MCQ Test</h5>
+                                <div id="questionContainer"></div>
+                                <button class="btn btn-success mt-3 w-100" onclick="submitQuiz()">Submit Answers</button>
+                            </div>
+                            <div id="resultArea" class="d-none text-center mt-4">
+                                <h3 class="text-primary">Your Score: <span id="scoreVal">0</span> / 15</h3>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="attnTab">
+                            <table class="table small">
+                                <thead><tr><th>Date</th><th>Status</th></tr></thead>
+                                <tbody id="attnBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>
